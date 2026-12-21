@@ -16,7 +16,7 @@ services:
     restart: always
     environment:
       MONGO_INITDB_ROOT_USERNAME: root
-      MONGO_INITDB_ROOT_PASSWORD: <YOUR_MONGO_PASSWORD>
+      MONGO_INITDB_ROOT_PASSWORD: Test1234
       MONGO_INITDB_DATABASE: otpcontentdev
     ports:
       - "27018:27017"
