@@ -37,5 +37,8 @@
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",
     "@types/inquirer": "^9.0.9"
+  },
+  "allowScripts": {
+    "bcrypt@6.0.0": true
   }
 }
