@@ -12,7 +12,7 @@ export class DatabaseConfigService implements TypeOrmOptionsFactory {
 
     createTypeOrmOptions(connectionName?: string): Promise<TypeOrmModuleOptions> | TypeOrmModuleOptions {
         const config: TypeOrmModuleOptions = {
-            type: this.configService.get<string>('database.type') as 'mysql' | 'postgres' | 'sqlite' | 'mariadb' | 'mongodb' | 'oracle' | 'mssql',
+            type: this.configService.get<string>('database.type') as 'mysql' | 'postgres' | 'mariadb' | 'mongodb' | 'oracle' | 'mssql',
             host: this.configService.get<string>('database.host'),
             port: this.configService.get<number>('database.port'),
             username: this.configService.get<string>('database.username'),
