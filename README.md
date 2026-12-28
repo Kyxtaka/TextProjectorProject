@@ -6,6 +6,39 @@ Project creation commands:
 
 # Getting started
 
+## API regression tests
+
+The API uses MariaDB/MySQL for users and JWT records, and MongoDB for songs. Its end-to-end suite exercises both stores through HTTP instead of mocking repositories. From the repository root, run:
+
+```powershell
+npm run apps:api:test:e2e:docker
+```
+
+This command creates isolated test containers on ports `3307` (MariaDB) and `27019` (MongoDB), applies the existing SQL schema, loads fixed fixtures, runs the e2e suite, and removes only the test containers and their volumes afterward. Docker Desktop and the API's npm dependencies must be available. The fixture account is `regression.member@example.test` / `TestPassword!1234`; use it only in this local test setup.
+
+The e2e suite calls the API at `http://127.0.0.1:3101/api/v1`. If you run `npm run test:e2e` directly instead of using the one-command script, you must start both test databases and the API with the same test environment first.
+
+The one-command script is recommended because it sets those variables, starts and stops the API process, and cleans up the test stack.
+
+When adding a regression test, reproduce a behavior that matters to a client: send an HTTP request with Supertest, then assert its status code and relevant response fields. Keep tests independent by using the fixed test fixtures or by creating and cleaning up records they own; never point the suite at development or production databases. Unit tests (`npm test`) are useful for individual services and guards, while e2e tests catch wiring, configuration, persistence, and HTTP-contract regressions across real modules.
+
+### API unit tests
+
+Run the API's unit tests from its directory; these tests use mocks and do not need Docker:
+
+```powershell
+cd .\apps\online-text-projector-api
+npm test -- --runInBand
+```
+
+Unit tests belong with their feature, under paths such as `src/module/users/test` or `src/module/song/test`. Arrange a test by giving the Nest testing module a mock for each constructor dependency, call one method, then assert the result and the mock calls. For SQL repositories, use `getRepositoryToken(Entity)`; for Mongoose models, use `getModelToken(Model.name)`. Existing examples are `src/module/users/test/user.service.spec.ts` and `src/module/song/test/song.service.spec.ts`.
+
+To run just the song service tests, use:
+
+```powershell
+npm test -- --runInBand song.service.spec.ts
+```
+
 ## Initialize the development databases
 
 You need Docker Compose and Node.js/npm. Run the following commands from the repository root.

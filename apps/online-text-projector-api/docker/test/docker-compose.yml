@@ -1,0 +1,56 @@
+name: textprojector-api-regression
+
+services:
+  mysql-test:
+    image: mariadb:12.3
+    environment:
+      MARIADB_ROOT_PASSWORD: TestOnlyMysqlPassword
+      MARIADB_DATABASE: otp_database_test
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-test-data:/var/lib/mysql
+      - ../../src/database/migrations/InitialSchema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./sql/02-fixtures.sql:/docker-entrypoint-initdb.d/02-fixtures.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  mongo-test:
+    image: mongo:8.3
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: TestOnlyMongoPassword
+      MONGO_INITDB_DATABASE: otpcontenttest
+    ports:
+      - "27019:27017"
+    volumes:
+      - mongo-test-data:/data/db
+      - ./mongo/02-fixtures.js:/docker-entrypoint-initdb.d/02-fixtures.js:ro
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "mongosh",
+          "--quiet",
+          "--username",
+          "root",
+          "--password",
+          "TestOnlyMongoPassword",
+          "--authenticationDatabase",
+          "admin",
+          "otpcontenttest",
+          "--eval",
+          "quit(db.songs.countDocuments({ title: 'NonRegression - Fixture Song' }) > 0 ? 0 : 1)",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+volumes:
+  mysql-test-data:
+  mongo-test-data:

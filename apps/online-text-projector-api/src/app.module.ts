@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { AppController } from './app.controller-not-used';
+import { AppService } from './app.service-not-used';
 import { ConfigModule } from '@nestjs/config';
 import configurations from './config/configurations';
 import { UsersModule } from './module/users/users.module';
@@ -21,7 +21,7 @@ import { SongModule } from './module/song/song.module';
     SongModule,
     AuthModule,
   ],
-  controllers: [AppController],
-  providers: [AppService],
+  controllers: [],
+  providers: [],
 })
 export class AppModule { }

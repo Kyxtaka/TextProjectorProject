@@ -20,6 +20,7 @@
     "apps:api:start": "cd apps/online-text-projector-api && npm run start",
     "apps:api:start:dev": "cd apps/online-text-projector-api && npm run start:dev",
     "apps:api:start:test-server": "cd apps/online-text-projector-api && npm run start:test-server",
+    "apps:api:test:e2e:docker": "cd apps/online-text-projector-api && npm run test:e2e:docker",
     "apps:api:start:debug": "cd apps/online-text-projector-api && npm run start:debug",
     "apps:api:seed:users:dev": "cd apps/online-text-projector-api && npm run seed:users:dev",
     "apps:api:seed:users:test": "cd apps/online-text-projector-api && npm run seed:users:test",

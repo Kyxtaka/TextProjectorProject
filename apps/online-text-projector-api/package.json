@@ -19,6 +19,7 @@
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "jest --config ./test/jest-e2e.json",
+    "test:e2e:docker": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/test-e2e-docker.ps1",
     "seed:users:dev": "cross-env NODE_ENV=development ts-node src/seeders/user/users.seeder.ts",
     "seed:users:test": "cross-env NODE_ENV=test ts-node src/seeders/user/users.seeder.ts",
     "seed:users:prod": "cross-env NODE_ENV=production ts-node src/seeders/user/users.seeder.ts",
